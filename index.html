@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEYOND IMPLANTS</title>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@300;500;600;800&display=swap">
+<style>
+:root{--navy:#0c1526;--navy-2:#060a13;--ink:#0d1830;--cream:#f7f3ea;--cream-2:#efe8d8;--gold:#d6b46e;--gold-d:#8c6a30;--muted:#8a93a6;--line:#e2d9c4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy-2)}
+body{min-height:100vh;color:var(--cream);font-family:Cairo,system-ui,sans-serif;
+  background:radial-gradient(120% 70% at 50% 0%,#14223b 0%,var(--navy) 45%,var(--navy-2) 100%)}
+.wrap{max-width:440px;min-height:100vh;margin:0 auto;padding:18px 16px 0;display:flex;flex-direction:column;align-items:center}
+.hero{width:100%;max-width:400px;display:block;margin:0 auto -6px}
+.brand{text-align:center;margin-top:2px}
+.beyond{font-family:Montserrat,sans-serif;font-weight:800;font-size:46px;letter-spacing:.04em;line-height:1;margin:0;color:#fbf8f1}
+.implants{font-family:Montserrat,sans-serif;font-weight:300;font-size:34px;letter-spacing:.2em;line-height:1.1;margin:2px 0 0;padding-left:.2em;
+  background:linear-gradient(180deg,#f3e3b4 0%,#d6b46e 55%,#8c6a30 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:16px;font-weight:600;color:var(--cream);margin:10px 0 0;text-align:center}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:16px}
+.chip{border:1px solid rgba(214,180,110,.28);background:rgba(255,255,255,.03);border-radius:12px;padding:8px 4px;text-align:center}
+.chip small{display:block;font-size:11px;font-weight:600;color:var(--gold);line-height:1.4}
+.chip b{display:block;font-size:15px;font-weight:800;color:#fbf8f1;line-height:1.35}
+.chip b.en{font-family:Montserrat,sans-serif;font-weight:600;font-size:14px;letter-spacing:.02em}
+.card{width:100%;background:var(--cream);color:var(--ink);border-radius:20px;padding:22px 18px 18px;margin-top:18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.title{font-size:23px;font-weight:800;margin:0 0 16px;text-align:center;color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.seg button{height:48px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#6b7385;font:700 17px Cairo,sans-serif;cursor:pointer;transition:all .2s}
+.seg button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--gold)}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:14px;font-weight:700;color:#5a6274;margin-bottom:6px}
+.field input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:600 17px Cairo,sans-serif;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input[dir=ltr]{text-align:left;letter-spacing:.04em;font-family:Montserrat,sans-serif}
+.field input:focus{border-color:var(--gold-d);box-shadow:0 0 0 4px rgba(214,180,110,.25)}
+.error{color:#b3261e;font-size:14px;font-weight:700;margin:2px 0 10px;text-align:center}
+.btn{width:100%;height:56px;border:0;border-radius:14px;background:var(--ink);color:var(--gold);font:800 18px Cairo,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:6px}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.85;cursor:default}
+.spin{width:22px;height:22px;border:3px solid rgba(214,180,110,.35);border-top-color:var(--gold);border-radius:50%;animation:rot .8s linear infinite}
+.consent{font-size:12px;color:#7a8192;text-align:center;margin:12px 0 0}
+.done{text-align:center;padding:4px 0}
+.done svg{width:72px;height:72px;margin:0 auto 10px;display:block}
+.done circle{fill:none;stroke:var(--gold-d);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s ease-out forwards}
+.done path{fill:none;stroke:var(--gold-d);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .45s ease-out forwards}
+.done .title{margin-bottom:4px}
+.welcome{font-size:21px;font-weight:800;color:var(--gold-d);margin:0}
+.note{color:#5a6274;font-size:15px;margin:10px 0 14px}
+.link{background:none;border:0;color:#7a8192;font:600 14px Cairo,sans-serif;text-decoration:underline;cursor:pointer}
+.panel{width:calc(100% + 32px);margin-top:26px;flex:1 0 auto;background:var(--cream);color:var(--ink);border-radius:26px 26px 0 0;padding:34px 16px 22px}
+.sponsors{display:flex;align-items:center;justify-content:center;gap:10px}
+.org{display:flex;align-items:center;gap:6px}
+.org small{font-size:11px;font-weight:700;color:var(--gold-d);white-space:nowrap}
+.org .rukun{height:24px}
+.org .dz{height:24px}
+.vsep{width:1px;height:68px;background:var(--line);flex:none}
+.spon{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px}
+.spon small{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;white-space:nowrap;font-family:Montserrat,sans-serif;font-size:9px;font-weight:600;letter-spacing:.22em;padding-left:.22em;color:var(--gold-d)}
+.spon .brand-f{display:flex;align-items:center;gap:5px}
+.spon .fmark{height:24px;display:block}
+.spon .fword{height:15px;display:block}
+.spon .cookies{height:34px;display:block}
+@media (max-width:350px){.sponsors{gap:7px}.org{gap:4px}.org .rukun{height:20px}.org .dz{height:20px}.org small{font-size:10px}.spon .fmark{height:20px}.spon .fword{height:12.5px}.spon .cookies{height:29px}}
+.ag-label{font-size:13px;font-weight:700;color:var(--gold-d);text-align:center;margin:16px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.agencies{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:start}
+.agc{height:30px}
+.agc img{width:100%;height:auto;display:block}
+.in{opacity:0;transform:translateY(10px);animation:up .6s cubic-bezier(.2,.7,.2,1) forwards}
+.hidden{display:none}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (max-width:360px){.beyond{font-size:40px}.implants{font-size:29px}.chip b{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <img class="hero in" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/08fa3c68-f7d0-4114-954c-de683c4a5953.webp" alt="Full-arch implant guides">
+
+  <header class="brand in" style="animation-delay:.08s">
+    <h1 class="beyond">BEYOND</h1>
+    <p class="implants">IMPLANTS</p>
+    <p class="sub" dir="rtl">الأساليب الحديثة في زراعة الفك الكامل</p>
+  </header>
+
+  <div class="info in" style="animation-delay:.14s" dir="rtl">
+    <div class="chip"><small>الجمعة · كانون الأول</small><b class="en" dir="ltr">11 . 12 . 2026</b></div>
+    <div class="chip"><small>الساعة الرابعة عصراً</small><b class="en" dir="ltr">4:00 PM</b></div>
+    <div class="chip"><small>الموصل</small><b>فندق رمادا</b></div>
+  </div>
+
+  <section class="card in" style="animation-delay:.2s" dir="rtl">
+    <form id="f" novalidate>
+      <h2 class="title">تسجيل الحضور</h2>
+      <div class="seg" role="radiogroup" aria-label="اللقب">
+        <button type="button" role="radio" aria-checked="false" data-t="دكتور">دكتور</button>
+        <button type="button" role="radio" aria-checked="false" data-t="دكتورة">دكتورة</button>
+      </div>
+      <label class="field"><span>الاسم</span>
+        <input id="name" autocomplete="name" maxlength="80" enterkeyhint="next"></label>
+      <label class="field"><span>رقم الهاتف</span>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XX XXX XXXX" maxlength="20" enterkeyhint="send"></label>
+      <p class="error hidden" id="err" role="alert"></p>
+      <button class="btn" id="btn" type="submit">تسجيل الحضور</button>
+      <p class="consent">يُحفظ اسمك ورقمك بقائمة حضور المؤتمر فقط</p>
+    </form>
+    <div class="done hidden" id="done">
+      <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      <h2 class="title">أهلاً وسهلاً</h2>
+      <p class="welcome" id="wname"></p>
+      <p class="note">تم تسجيل حضورك</p>
+      <button type="button" class="link" id="again">تسجيل شخص آخر</button>
+    </div>
+  </section>
+
+  <footer class="panel in" style="animation-delay:.26s" dir="rtl">
+    <div class="sponsors">
+      <div class="org"><img class="rukun" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/a05b2567-5395-4de7-98c4-96c6bb9ef4fa.webp" alt="Rukun Almazayah"><small>بالتعاون مع</small><img class="dz" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/fd176862-6710-4e4e-b087-86727a98c0a6.webp" alt="Dental Zone"></div>
+      <span class="vsep"></span>
+      <div class="spon"><small>SPONSORS</small><div class="brand-f" dir="ltr"><img class="fmark" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/6410b962-f0fe-42ad-a87a-8a9c50c854fe.webp" alt="Field coffee"><img class="fword" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/fa85c8a1-2025-42b6-acb9-88baffc51361.webp" alt="FIELD"></div><img class="cookies" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/981135fc-920c-4120-86d7-7534a3771b1f.png" alt="Cookies Home"></div>
+    </div>
+    <p class="ag-label">وكالاتنا</p>
+    <div class="agencies" dir="ltr">
+      <div class="agc"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/c4da2901-4012-495d-8339-08aa41feaf5d.webp" alt="Chirimen" style="margin-top:calc(13px - 24.02%)"></div>
+      <div class="agc"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/7bd03ee4-85ea-40df-9319-225a8f5ff680.webp" alt="Scedent" style="margin-top:calc(13px - 12.63%)"></div>
+      <div class="agc"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/46d8b06b-362a-4801-b422-65defb74010b.webp" alt="Dentoflex" style="margin-top:calc(13px - 11.66%)"></div>
+      <div class="agc"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/bf86ea91-9f31-48a6-b51b-e9671707fbb9.webp" alt="Cybermed" style="margin-top:calc(13px - 14.52%)"></div>
+      <div class="agc"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JvL3PPsbQxcuBDQ7a2eT7bK5qx/32fc4507-1785-4262-ae50-39146bc80694.webp" alt="IHDE Dental" style="margin-top:calc(13px - 6.44%)"></div>
+    </div>
+  </footer>
+</main>
+<script>
+(function(){
+  var KEY='beyond-checkin';
+  var f=document.getElementById('f'), done=document.getElementById('done'), err=document.getElementById('err'),
+      btn=document.getElementById('btn'), nameEl=document.getElementById('name'), phoneEl=document.getElementById('phone');
+  var sending=false, title='';
+  var segBtns=document.querySelectorAll('.seg button');
+  function pick(t){title=t;for(var i=0;i<segBtns.length;i++)segBtns[i].setAttribute('aria-checked',segBtns[i].getAttribute('data-t')===t?'true':'false')}
+  for(var i=0;i<segBtns.length;i++)segBtns[i].addEventListener('click',function(){pick(this.getAttribute('data-t'));showErr('')});
+  // If the name itself starts with a title, pick it for them.
+  nameEl.addEventListener('input',function(){var v=nameEl.value.trim();if(/^(الدكتورة|دكتورة)/.test(v))pick('دكتورة');else if(/^(الدكتور|دكتور)(\s|$)/.test(v))pick('دكتور')});
+
+  function latin(s){return s.replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-0x0660}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-0x06F0})}
+  function normPhone(raw){
+    var d=latin(raw).replace(/\D/g,'');
+    if(d.indexOf('00964')===0)d=d.slice(5);else if(d.indexOf('964')===0)d=d.slice(3);
+    if(d.length===10&&d.charAt(0)==='7')d='0'+d;
+    return /^07\d{9}$/.test(d)?d:null;
+  }
+  function clean(s){return s.replace(/\s+/g,' ').trim().slice(0,80)}
+  function bare(n){return n.replace(/^(الدكتورة|الدكتور|دكتورة|دكتور|د\s*\.\s*|د\s+|dr\.?\s+)/i,'').trim()}
+  function showErr(m){err.textContent=m;err.classList.toggle('hidden',!m)}
+  function showDone(w){document.getElementById('wname').textContent=w;f.classList.add('hidden');done.classList.remove('hidden')}
+  function reset(){sending=false;btn.disabled=false;btn.textContent='تسجيل الحضور'}
+
+  try{var saved=localStorage.getItem(KEY);if(saved)showDone(saved)}catch(e){}
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); if(sending)return;
+    var n=clean(nameEl.value), p=normPhone(phoneEl.value);
+    if(!title)return showErr('اختر دكتور أو دكتورة');
+    if(!n)return showErr('رجاءً اكتب اسمك');
+    if(!p)return showErr('رقم الهاتف غير صحيح، مثال: 07701234567');
+    showErr(''); sending=true; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
+    var API='https://script.google.com/macros/s/AKfycbwkG6JJGVrrfD3I1cmX5okwbNNfcBnqWGrDFSoKYFaoQ8HK8lt3EGlHND68CBBS2D_m/exec';
+    var tries=0, MAX=6;
+    function ok(r){var w=title+' '+(bare(n)||n);try{localStorage.setItem(KEY,w)}catch(e){}reset();showDone(w)}
+    function retry(){
+      if(++tries>=MAX){reset();showErr('الاتصال ضعيف، حاول مرة ثانية بعد لحظات');return}
+      if(tries===1)btn.innerHTML='<span class="spin"></span> جاري التسجيل…';
+      setTimeout(send,Math.min(1000*tries,4000));
+    }
+    function send(){
+      var ctl=('AbortController' in window)?new AbortController():null;
+      var timer=setTimeout(function(){if(ctl)ctl.abort()},9000);
+      var url=API+'?action=register&name='+encodeURIComponent(n)+'&phone='+encodeURIComponent(p)+'&t='+Date.now();
+      fetch(url,{method:'GET',redirect:'follow',cache:'no-store',signal:ctl?ctl.signal:undefined})
+        .then(function(res){return res.json()})
+        .then(function(r){clearTimeout(timer);
+          if(r&&r.ok)ok(r);
+          else if(r&&(r.error==='busy'||r.error==='server'))retry();
+          else{reset();showErr('تأكد من الاسم ورقم الهاتف')}
+        })
+        .catch(function(){clearTimeout(timer);retry()});
+    }
+    send();
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    nameEl.value='';phoneEl.value='';pick('');done.classList.add('hidden');f.classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
