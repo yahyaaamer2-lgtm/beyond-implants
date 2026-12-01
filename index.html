@@ -166,11 +166,12 @@ body{min-height:100vh;color:var(--cream);font-family:Cairo,system-ui,sans-serif;
     if(!p)return showErr('رقم الهاتف غير صحيح، مثال: 07701234567');
     showErr(''); sending=true; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
     var API='https://script.google.com/macros/s/AKfycbwkG6JJGVrrfD3I1cmX5okwbNNfcBnqWGrDFSoKYFaoQ8HK8lt3EGlHND68CBBS2D_m/exec';
-    var tries=0, MAX=6;
-    function ok(r){var w=title+' '+(bare(n)||n);try{localStorage.setItem(KEY,w)}catch(e){}reset();showDone(w)}
+    var tries=0, MAX=14;
+    function ok(r){showErr('');var w=title+' '+(bare(n)||n);try{localStorage.setItem(KEY,w)}catch(e){}reset();showDone(w)}
     function retry(){
       if(++tries>=MAX){reset();showErr('الاتصال ضعيف، حاول مرة ثانية بعد لحظات');return}
       if(tries===1)btn.innerHTML='<span class="spin"></span> جاري التسجيل…';
+      if(tries===4)showErr('الشبكة بطيئة شوية، لا تسكر الصفحة… نكمل المحاولة');
       setTimeout(send,Math.min(1000*tries,4000));
     }
     function send(){
