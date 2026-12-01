@@ -166,17 +166,17 @@ body{min-height:100vh;color:var(--cream);font-family:Cairo,system-ui,sans-serif;
     if(!p)return showErr('رقم الهاتف غير صحيح، مثال: 07701234567');
     showErr(''); sending=true; btn.disabled=true; btn.innerHTML='<span class="spin"></span>';
     var API='https://script.google.com/macros/s/AKfycbwkG6JJGVrrfD3I1cmX5okwbNNfcBnqWGrDFSoKYFaoQ8HK8lt3EGlHND68CBBS2D_m/exec';
-    var tries=0, MAX=14;
+    var tries=0, MAX=8;
     function ok(r){showErr('');var w=title+' '+(bare(n)||n);try{localStorage.setItem(KEY,w)}catch(e){}reset();showDone(w)}
     function retry(){
       if(++tries>=MAX){reset();showErr('الاتصال ضعيف، حاول مرة ثانية بعد لحظات');return}
       if(tries===1)btn.innerHTML='<span class="spin"></span> جاري التسجيل…';
-      if(tries===4)showErr('الشبكة بطيئة شوية، لا تسكر الصفحة… نكمل المحاولة');
+      if(tries===2)showErr('الشبكة بطيئة شوية، لا تسكر الصفحة… نكمل المحاولة');
       setTimeout(send,Math.min(1000*tries,4000));
     }
     function send(){
       var ctl=('AbortController' in window)?new AbortController():null;
-      var timer=setTimeout(function(){if(ctl)ctl.abort()},9000);
+      var timer=setTimeout(function(){if(ctl)ctl.abort()},20000);
       var url=API+'?action=register&name='+encodeURIComponent(n)+'&phone='+encodeURIComponent(p)+'&t='+Date.now();
       fetch(url,{method:'GET',redirect:'follow',cache:'no-store',signal:ctl?ctl.signal:undefined})
         .then(function(res){return res.json()})
